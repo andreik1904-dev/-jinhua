@@ -14,7 +14,7 @@ header{background:#fff;border-bottom:1px solid #dce3ec}
 .header-inner{padding-top:22px;padding-bottom:22px;display:flex;align-items:center;gap:16px}
 .emblem{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:var(--navy);border:3px solid var(--gold);color:#fff;font-size:25px}
 .brand h1{font-size:21px;color:var(--navy)}.brand p{font-size:13px;color:var(--muted)}
-.back{margin-left:auto;color:var(--blue);font-weight:600;text-decoration:none}
+.back{margin-left:auto;color:var(--blue);font-weight:600;text-decoration:none}.lang{display:flex;gap:6px;margin-left:auto}.lang button{padding:7px 9px;border:1px solid #ccd6e2;background:white;color:var(--navy);border-radius:4px;cursor:pointer}.lang button.active{background:var(--navy);color:white}
 .hero{background:linear-gradient(110deg,#0b2341,#174a80);color:white;padding:48px 24px}
 .hero>div{max-width:1102px;margin:auto}.eyebrow{color:#e6c98e;text-transform:uppercase;letter-spacing:2px;font-size:12px}
 h2{color:var(--navy);font-size:25px;margin-bottom:8px}.hero h2{color:#fff;font-size:clamp(30px,5vw,43px);margin:10px 0}
@@ -34,12 +34,12 @@ main{padding-top:38px;padding-bottom:55px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.stat{padding:18px}.stat strong{display:block;color:var(--navy);font-size:18px}.stat span{font-size:12px;color:var(--muted)}
 .note{margin-top:20px;padding:16px 18px;background:#fff;border-left:4px solid var(--gold);font-size:13px;color:var(--muted)}
 footer{background:#0c203a;color:white;padding:30px 0;margin-top:20px}footer p{color:#b9c7d8;font-size:13px}
-@media(max-width:760px){.map-layout{grid-template-columns:1fr}.cards,.stats{grid-template-columns:1fr}.back{font-size:13px}.header-inner{flex-wrap:wrap}}
+@media(max-width:760px){.map-layout{grid-template-columns:1fr}.cards,.stats{grid-template-columns:1fr}.back{font-size:13px}.header-inner{flex-wrap:wrap}.lang{margin-left:0}}
 </style>
 </head>
 <body>
 <div class="topline"></div>
-<header><div class="header-inner"><div class="emblem">金</div><div class="brand"><h1>金华共和国 · Republic of Jinhua</h1><p>National Geography & Population</p></div><a class="back" href="index.html">← Central Government</a></div></header>
+<header><div class="header-inner"><div class="emblem">金</div><div class="brand"><h1>金华共和国 · Republic of Jinhua</h1><p>National Geography & Population</p></div><div class="lang"><button class="active" data-language="en">English</button><button data-language="zh">中文</button><button data-language="jin">Jin · 金华护</button></div><a class="back" href="index.html">← Central Government</a></div></header>
 <section class="hero"><div><div class="eyebrow">National profile · Geography</div><h2>The Island of Jinhua</h2><p>A mountainous island with populated coastal plains, major urban centres, working ports and rural communities. This page records the current geographical concept for the Republic of Jinhua.</p></div></section>
 <main>
 <p class="intro">Jinhua is envisioned as a large East Asian island nation, approximately 100,000 km² in area, with a mostly temperate climate and a highly urbanized population alongside rural settlements.</p>
@@ -104,5 +104,33 @@ footer{background:#0c203a;color:white;padding:30px 0;margin-top:20px}footer p{co
 <div class="note"><strong>Population figures are not yet established.</strong> This page shows a qualitative distribution concept only. Exact national and city populations, provincial boundaries, and the final administrative structure remain to be determined.</div></section>
 </main>
 <footer><div class="footer-inner"><strong>金华共和国 · Republic of Jinhua</strong><p>National Geography & Population · Conceptual reference page</p></div></footer>
-</body>
+
+<script>
+const geoWords={
+"National Geography & Population":["国家地理与人口","国家地理与人口"],
+"← Central Government":["← 返回中央政府","← 返回中央政府"],
+"National profile · Geography":["国家概况 · 地理","国家概况 · 地理"],
+"The Island of Jinhua":["晋华岛","晋华岛"],
+"A mountainous island with populated coastal plains, major urban centres, working ports and rural communities. This page records the current geographical concept for the Republic of Jinhua.":["一座多山的岛屿，拥有沿海平原、主要城市、港口及乡村社区。本页介绍晋华共和国目前的地理构想。","晋华是一座多山岛屿，拥有沿海平原、主要城市、港口及乡村聚落。本页记录晋华共和国现行地理构想。"],
+"Jinhua is envisioned as a large East Asian island nation, approximately 100,000 km² in area, with a mostly temperate climate and a highly urbanized population alongside rural settlements.":["晋华被设想为东亚大型岛国，面积约十万平方公里，气候以温带为主，人口高度城市化，同时拥有乡村聚落。","晋华设定为东亚大型岛国，面积约十万平方公里，气候多属温带，城市人口集中，亦有乡村聚落。"],
+"Conceptual population distribution":["人口分布构想","人口分布构想"],"SCHEMATIC · NOT TO SCALE":["示意图 · 非按比例绘制","示意图 · 非按比例绘制"],
+"Population pattern":["人口分布","人口分布"],"Geographical characteristics":["地理特征","地理特征"],"Principal urban centres":["主要城市","主要城市"],
+"Regional geography":["区域地理","区域地理"],"A working description of the island's main regions.":["岛屿主要地区的现阶段描述。","岛屿主要区域的概述。"],
+"North":["北部","北部"],"West":["西部","西部"],"East":["东部","东部"],"Central":["中部","中部"],"South":["南部","南部"],"Climate":["气候","气候"],
+"National geography at a glance":["国家地理概览","国家地理概览"],"Established details and open questions are kept separate.":["已确立资料与待定事项分别列出。","已确定资料与未定事项分开列示。"],
+"Approximate land area":["大约国土面积","约略国土面积"],"Capital · Northern coast":["首都 · 北海岸","首都 · 北部海岸"],"Historical provinces; future expansion undecided":["历史省份；未来扩展尚未决定","历史省份；未来扩展未定"],
+"Population figures are not yet established.":["人口数字尚未确立。","人口数量尚未定案。"],
+"Major urban centres":["主要城市","主要城市"],"Coastal settlement corridors":["沿海聚居带","沿海聚居带"],"Mountain and forest regions":["山地与森林地区","山地与森林地区"],"Illustrative river corridors":["示意河流廊道","示意河流廊道"],
+"Zhenhai (镇海) — national capital":["镇海 — 国家首都","镇海 — 国家首都"],"Haizhou (海州) — major southwestern coastal city":["海州 — 西南部主要沿海城市","海州 — 西南主要沿海城市"],"Wushan (五山) — western regional settlement":["五山 — 西部地区聚落","五山 — 西部地区聚落"],"Fengxiu (凤秀) — southern regional settlement":["凤秀 — 南部地区聚落","凤秀 — 南部地区聚落"],
+"Mostly temperate, with milder coastal conditions and cooler conditions at higher elevations.":["气候大多为温带，沿海较温和，高海拔地区较凉爽。","整体属温带气候，沿海温和，高地较凉。"],
+"Fishing ports, beaches and cliffs":["渔港、海滩与海崖","渔港、海滩及海崖"]
+};
+function setGeoLanguage(lang){
+document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("active",b.dataset.language===lang));
+const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
+while(n=walker.nextNode()){const key=n.nodeValue.trim();const val=geoWords[key];if(val)n.nodeValue=n.nodeValue.replace(key,lang==="en"?key:val[lang==="zh"?0:1]);}
+document.documentElement.lang=lang==="zh"?"zh-CN":lang==="jin"?"zh-Hans":"en";
+}
+document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>setGeoLanguage(b.dataset.language)));
+</script></body>
 </html>
