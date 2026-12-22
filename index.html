@@ -337,6 +337,20 @@ footer p {
     padding: 13px;
   }
 }
+
+.news-feature{display:grid;grid-template-columns:1.2fr 1fr;background:#fff;border:1px solid #dfe6ef;margin-bottom:20px;overflow:hidden}
+.news-feature-art{background:linear-gradient(135deg,#102b50,#24527d);color:#fff;min-height:230px;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:30px;text-align:center}
+.news-feature-art .seal{font-size:52px;margin-bottom:12px}
+.news-feature-copy{padding:30px;display:flex;flex-direction:column;justify-content:center}
+.news-meta{font-size:11px;letter-spacing:1.4px;font-weight:700;color:#a12b35;text-transform:uppercase;margin-bottom:12px}
+.news-feature-copy h3,.news-card h3{color:var(--navy);font-size:20px;margin-bottom:10px;line-height:1.35}
+.news-feature-copy p,.news-card p{color:#66758a;font-size:14px;line-height:1.75}
+.news-feature-copy a,.news-card a{display:inline-block;margin-top:17px;color:var(--blue);font-weight:700;text-decoration:none;font-size:14px}
+.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.news-card{background:#fff;border:1px solid #e0e6ee;border-top:3px solid var(--gold);padding:23px;min-height:210px}
+.news-card .news-meta{margin-bottom:10px}
+@media(max-width:750px){.news-feature{grid-template-columns:1fr}.news-grid{grid-template-columns:1fr}}
+
 </style>
 </head>
 
@@ -408,20 +422,47 @@ footer p {
   </div>
 </section>
 
-<div class="container" id="news">
+<section class="container" id="news">
   <div class="section-heading">
-    <h2 data-en="Government Announcements" data-zh="政府公告" data-jin="政府公告">Government Announcements</h2>
-    <p data-en="Official notices and public information" data-zh="官方通知与公共信息" data-jin="Jin公告资料">Official notices and public information</p>
+    <h2 data-en="News &amp; Government Updates" data-zh="新闻与政府动态" data-jin="新闻与政府动态">News &amp; Government Updates</h2>
+    <p data-en="News, public notices and information from across the Republic" data-zh="共和国新闻、公共公告与各项资讯" data-jin="共和国新闻、公共公告与各项资讯">News, public notices and information from across the Republic</p>
   </div>
 
-  <div class="notice">
-    <span class="notice-label" data-en="NOTICE" data-zh="公告" data-jin="公告">公告</span>
-    <p>
-      <strong data-en="Official Government Portal" data-zh="中央政府官方门户" data-jin="中央政府官方门户">晋华共和国中央政府门户</strong><br>
-      <span data-en="The Republic of Jinhua’s digital government archive is currently under development. More national information will be published as documentation is established." data-zh="晋华共和国数字政府档案目前正在建设中。随着国家资料逐步完善，更多国家信息将陆续发布。" data-jin="晋华共和国数字政府档案目前正在建设中。随着国家资料逐步完善，更多国家信息将陆续发布。">晋华共和国数字政府档案目前正在建设中。随着国家资料逐步完善，更多国家信息将陆续发布。</span>
-    </p>
+  <article class="news-feature">
+    <div class="news-feature-art" aria-label="Jinhua government news">
+      <div class="seal">🇯🇭</div>
+      <strong data-en="REPUBLIC OF JINHUA" data-zh="金华共和国" data-jin="金华共和国">REPUBLIC OF JINHUA</strong>
+      <span data-en="OFFICIAL GOVERNMENT PORTAL" data-zh="中央政府官方网站" data-jin="中央政府官方网站">OFFICIAL GOVERNMENT PORTAL</span>
+    </div>
+    <div class="news-feature-copy">
+      <div class="news-meta" data-en="Government · Portal" data-zh="政府 · 门户网站" data-jin="政府 · 门户网站">Government · Portal</div>
+      <h3 data-en="The Central Government’s official information portal" data-zh="中央政府官方信息门户" data-jin="中央政府官方信息门户">The Central Government’s official information portal</h3>
+      <p data-en="Explore the Republic’s central institutions, government departments, national information and official language resources in one place." data-zh="在这里了解共和国中央机构、政府部门、国家资料与官方语言资源。" data-jin="在这里了解共和国中央机构、政府部门、国家资料与官方语言资源。">Explore the Republic’s central institutions, government departments, national information and official language resources in one place.</p>
+      <a href="#government" data-en="Explore government →" data-zh="了解中央政府 →" data-jin="了解中央政府 →">Explore government →</a>
+    </div>
+  </article>
+
+  <div class="news-grid">
+    <article class="news-card">
+      <div class="news-meta" data-en="National Archives" data-zh="国家档案馆" data-jin="国家档案馆">National Archives</div>
+      <h3 data-en="The Constitution in the National Archives" data-zh="国家档案馆中的宪法" data-jin="国家档案馆中的宪法">The Constitution in the National Archives</h3>
+      <p data-en="Visit the National Archives to view the Constitution’s official archival presentation." data-zh="访问国家档案馆，查看宪法的官方档案展示。" data-jin="访问国家档案馆，查看宪法的官方档案展示。">Visit the National Archives to view the Constitution’s official archival presentation.</p>
+      <a href="national-archives.html" data-en="Visit the Archives →" data-zh="访问国家档案馆 →" data-jin="访问国家档案馆 →">Visit the Archives →</a>
+    </article>
+    <article class="news-card">
+      <div class="news-meta" data-en="Government" data-zh="政府" data-jin="政府">Government</div>
+      <h3 data-en="Explore the national departments" data-zh="了解国家政府部门" data-jin="了解国家政府部门">Explore the national departments</h3>
+      <p data-en="Find information about Central Administration, Education, Environment, Economy and Trade, and National Defence." data-zh="了解中央行政、教育、环境、经济与贸易以及国家国防等部门。" data-jin="了解中央行政、教育、环境、经济与贸易以及国家国防等部门。">Find information about Central Administration, Education, Environment, Economy and Trade, and National Defence.</p>
+      <a href="#departments" data-en="View departments →" data-zh="查看政府部门 →" data-jin="查看政府部门 →">View departments →</a>
+    </article>
+    <article class="news-card">
+      <div class="news-meta" data-en="National Calendar" data-zh="国家日历" data-jin="国家日历">National Calendar</div>
+      <h3 data-en="16 January — Independence Day" data-zh="1月16日——独立日" data-jin="1月16日——独立日">16 January — Independence Day</h3>
+      <p data-en="Jinhua marks its independence on 16 January, commemorating the nation’s independence in 1695." data-zh="晋华于每年1月16日纪念国家独立，追念1695年独立。" data-jin="晋华于每年1月16日纪念国家独立，追念1695年独立。">Jinhua marks its independence on 16 January, commemorating the nation’s independence in 1695.</p>
+      <a href="#national" data-en="National information →" data-zh="国家资料 →" data-jin="国家资料 →">National information →</a>
+    </article>
   </div>
-</div>
+</section>
 
 <section class="container" id="government">
   <div class="section-heading">
