@@ -11,6 +11,6 @@
 <a class="back" href="index.html#departments" data-en="← Back to Government Departments" data-zh="← 返回政府部门">← Back to Government Departments</a></main>
 <footer><div class="foot"><strong>金华共和国中央政府</strong><p data-en="Central Government of the Republic of Jinhua" data-zh="晋华共和国中央政府">Central Government of the Republic of Jinhua</p><p>© Republic of Jinhua · 金华共和国</p></div></footer>
 <script>
-function setLanguage(lang){document.querySelectorAll("[data-en]").forEach(el=>el.textContent=el.dataset[lang]||el.dataset.en);document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("active",b.dataset.lang===lang));document.documentElement.lang=lang==="zh"?"zh-CN":lang==="jin"?"zh-Hans":"en";}
+function setLanguage(lang){document.querySelectorAll("[data-en]").forEach(el=>el.textContent=el.dataset[lang]||el.dataset.en);document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("active",b.dataset.lang===lang));document.documentElement.lang=lang==="zh"?"zh-CN":"en";}
 document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>setLanguage(b.dataset.lang)));
 </script></body></html>
