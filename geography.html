@@ -39,7 +39,7 @@ footer{background:#0c203a;color:white;padding:30px 0;margin-top:20px}footer p{co
 </head>
 <body>
 <div class="topline"></div>
-<header><div class="header-inner"><div class="emblem">金</div><div class="brand"><h1>金华共和国 · Republic of Jinhua</h1><p>National Geography & Population</p></div><div class="lang"><button class="active" data-language="en">English</button><button data-language="zh">中文</button><button data-language="jin">Jin · 金华护</button></div><a class="back" href="index.html">← Central Government</a></div></header>
+<header><div class="header-inner"><div class="emblem">金</div><div class="brand"><h1>金华共和国 · Republic of Jinhua</h1><p>National Geography & Population</p></div><div class="lang"><button class="active" data-language="en">English</button><button data-language="zh">中文</button></div><a class="back" href="index.html">← Central Government</a></div></header>
 <section class="hero"><div><div class="eyebrow">National profile · Geography</div><h2>The Island of Jinhua</h2><p>A mountainous island with populated coastal plains, major urban centres, working ports and rural communities. This page records the current geographical concept for the Republic of Jinhua.</p></div></section>
 <main>
 <p class="intro">Jinhua is envisioned as a large East Asian island nation, approximately 100,000 km² in area, with a mostly temperate climate and a highly urbanized population alongside rural settlements.</p>
@@ -129,7 +129,7 @@ function setGeoLanguage(lang){
 document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("active",b.dataset.language===lang));
 const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
 while(n=walker.nextNode()){const key=n.nodeValue.trim();const val=geoWords[key];if(val)n.nodeValue=n.nodeValue.replace(key,lang==="en"?key:val[lang==="zh"?0:1]);}
-document.documentElement.lang=lang==="zh"?"zh-CN":lang==="jin"?"zh-Hans":"en";
+document.documentElement.lang=lang==="zh"?"zh-CN":"en";
 }
 document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>setGeoLanguage(b.dataset.language)));
 </script></body>
